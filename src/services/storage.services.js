@@ -1,13 +1,25 @@
 const {ImageKit}=require("@imagekit/nodejs")
 
+let imageKitClient;
 
-const ImageKitCLient=new ImageKit({
-    privateKey:process.env.IMAGEKIT_PRIVATE_KEY,
-})
+function getImageKitClient() {
+    if (imageKitClient) {
+        return imageKitClient;
+    }
+
+    const privateKey = process.env.IMAGEKIT_PRIVATE_KEY;
+
+    if (!privateKey) {
+        throw new Error("IMAGEKIT_PRIVATE_KEY is not configured");
+    }
+
+    imageKitClient = new ImageKit({ privateKey });
+    return imageKitClient;
+}
 
 async function uploadFile(file){
-    //console.log(buffer);
-    const result=await ImageKitCLient.files.upload({
+    const client = getImageKitClient();
+    const result=await client.files.upload({
         file,
         file:file.toString("base64"),
         fileName:"music_"+Date.now(),

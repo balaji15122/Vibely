@@ -6,6 +6,7 @@ async function connectDB(){
         console.log("Database Connected")
     }catch(err){
         console.log("Database connection error",err);
+        throw err;
     }
 }
 module.exports=connectDB;

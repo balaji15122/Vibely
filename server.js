@@ -3,6 +3,8 @@ const connectDB = require('./src/db/db.js');
 require('dotenv').config();
 connectDB();
 
-app.listen(3000,(req,res)=>{
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT,()=>{
     console.log("server is running ")
 })
